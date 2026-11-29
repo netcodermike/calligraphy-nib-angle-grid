@@ -1,0 +1,15 @@
+{
+  "edge_width_mm": 2,
+  "edge_thickness_mm": 0.25,
+  "nib_angle_deg": 0,
+  "compare_nib_angle_deg": 90,
+  "directions_deg": [
+    0,
+    30,
+    45,
+    60,
+    90,
+    135,
+    180
+  ]
+}

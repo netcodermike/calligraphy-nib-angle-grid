@@ -1,0 +1,54 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "min_width_mm": 0.25,
+    "max_width_mm": 2,
+    "widths": [
+      {
+        "direction_deg": 0,
+        "width_mm": 0.25,
+        "compare_width_mm": 2,
+        "difference_mm": 1.75
+      },
+      {
+        "direction_deg": 30,
+        "width_mm": 1.2165,
+        "compare_width_mm": 1.8571,
+        "difference_mm": 0.6405
+      },
+      {
+        "direction_deg": 45,
+        "width_mm": 1.591,
+        "compare_width_mm": 1.591,
+        "difference_mm": 0
+      },
+      {
+        "direction_deg": 60,
+        "width_mm": 1.8571,
+        "compare_width_mm": 1.2165,
+        "difference_mm": -0.6405
+      },
+      {
+        "direction_deg": 90,
+        "width_mm": 2,
+        "compare_width_mm": 0.25,
+        "difference_mm": -1.75
+      },
+      {
+        "direction_deg": 135,
+        "width_mm": 1.591,
+        "compare_width_mm": 1.591,
+        "difference_mm": 0
+      },
+      {
+        "direction_deg": 180,
+        "width_mm": 0.25,
+        "compare_width_mm": 2,
+        "difference_mm": 1.75
+      }
+    ]
+  }
+}
