@@ -19,3 +19,7 @@ Enter the rectangular contact patch's edge width and thickness in millimeters. U
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `widest_directions_deg`
+
+Find distinct stroke directions tied for the widest primary stroke at displayed precision. JSON input supports UTF-8 with or without a byte order mark.

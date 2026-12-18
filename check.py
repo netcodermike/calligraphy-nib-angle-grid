@@ -1,3 +1,4 @@
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import json
 import subprocess
@@ -12,3 +13,19 @@ assert all(report[key] == value for key, value in spec["expected"].items()), rep
 invalid = subprocess.run([*command, "check.json"], cwd=root, capture_output=True, text=True)
 assert invalid.returncode == 2 and invalid.stderr, "Malformed input was accepted"
 print("Sample and invalid input checks passed.")
+
+root = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "case.json"
+    data = json.loads((root / "sample.json").read_text(encoding="utf-8"))
+    data.update({'edge_width_mm': 2, 'edge_thickness_mm': 0, 'nib_angle_deg': 0, 'directions_deg': [0, 90, 270, 90]})
+    path.write_text(json.dumps(data), encoding="utf-8-sig")
+    args = ["node", "app.mjs"] + [str(path)]
+    actual = json.loads(subprocess.check_output(args, cwd=root, timeout=30))
+    assert actual["widest_directions_deg"] == [90, 270], actual
+
+    data.update({'directions_deg': []})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    bad = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert bad.returncode == 2 and bad.stderr and not bad.stdout, bad
+print("widest_directions_deg and input validation passed.")

@@ -36,12 +36,14 @@ function analyze(payload) {
     return row;
   });
   const measurements = widths.map(row => row.width_mm);
-  return { min_width_mm: Math.min(...measurements), max_width_mm: Math.max(...measurements), widths };
+  const maximum = Math.max(...measurements);
+  const widest_directions_deg = [...new Set(widths.filter(row => row.width_mm === maximum).map(row => row.direction_deg))];
+  return { widest_directions_deg, min_width_mm: Math.min(...measurements), max_width_mm: Math.max(...measurements), widths };
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
